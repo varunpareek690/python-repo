@@ -2,29 +2,9 @@
   "tasks": [
     {
       "id": 1,
-      "description": "Buy milk",
-      "status": "pending"
-    },
-    {
-      "id": 3,
-      "description": "Write code",
-      "status": "done"
-    },
-    {
-      "id": 4,
-      "description": "Read online",
-      "status": "pending"
-    },
-    {
-      "id": 5,
-      "description": "Ride car",
-      "status": "done"
-    },
-    {
-      "id": 7,
-      "description": "Toiler",
+      "description": "New description",
       "status": "pending"
     }
   ],
-  "global_id": 8
+  "global_id": 2
 }
