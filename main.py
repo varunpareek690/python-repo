@@ -37,52 +37,57 @@ def load_tasks():
         global_id=1
         
 def complete_tasks(task_id:int):
-    global tasks
-    found=False
-    for task in tasks:
-        if task["id"] == task_id:
-            if task["status"] == "done":
-                print("Already done")
-            else:
-                task['status'] = "done"
-                print("Task done and dusted!")
-            found=True
-            save_tasks() #important
-            break
-    if not found:
+    task = find_task(task_id)
+    if not task:
         print(f"No task found with id {task_id}")
+        return
+    
+    if task["status"] == "done":
+        print("Already done ✅")
+    else:
+        task["status"] = "done"
+        print("Task done and dusted! 🎉")
+    save_tasks()
     
 def delete_tasks(task_id:int):
-    global tasks
-    found=False
-    for task in tasks:
-        if task["id"] == task_id:
-            temp_task = task
-            tasks.remove(task)
-            save_tasks()
-            print(f"✅ Task {task_id} deleted successfully: {task['description']}")  
-            found=True
-            break
-    if not found:
-        print("No matching entry found!")
+    task = find_task(task_id)
+    if not task:
+        print(f"No task found with id {task_id}")
+        return
+    
+    tasks.remove(task)
+    print(f"The task, {task["description"]} is successfully deleted from tasks")
+    save_tasks()
         
     
         
 def edit_tasks(task_id:int):
-    global tasks
-    found=False
+    task = find_task(task_id)
+    if not task:
+        print(f"No task found with id {task_id}")
+        return
+    new_desc = input(f"Enter the new description for task {task_id} (current: {task['description']}):\n")
+    task["description"] = new_desc
+    save_tasks()
+    print(f"✅ Task {task_id} edited successfully: {task['description']}")
+
+
+def get_task_id(prompt):
+    if not tasks:
+        print("No tasks available!")
+        return None
+    try:
+        return int(input(prompt))
+    except ValueError:
+        print("❌ Invalid ID. Please enter a number.")
+        return None
+
+
+def find_task(task_id):
     for task in tasks:
         if task["id"] == task_id:
-            edit_desc = input(f"Enter the new description you want to edit for the task {task_id}\n")
-            task["description"] = edit_desc
-            save_tasks()
-            print(f"✅ Task {task_id} edited successfully: {task['description']}")  
-            found=True
-            break
-    if not found:
-        print("No matching entry found!")
-
-
+            return task
+    return None
 
 
 load_tasks()
@@ -104,35 +109,19 @@ while True:
                 print(f"{task['id']}. {task['description']} [{task['status']}]")
                 
     elif command=="complete":
-        if not tasks:
-            print("No task to complete!")
-        else:
-            try: 
-                task_id = int(input("Enter the task id you want to complete\n"))
-                complete_tasks(task_id)
+        task_id = get_task_id("Enter the task id you want to delete\n")
+        if task_id:
+            complete_tasks(task_id)
                 
-            except ValueError:
-                print("❌ Invalid ID. Please enter a number.")
-                
-    elif command=="delete":
-        if not tasks:
-            print("No task to delete")
-        else:
-            try:
-                task_id = int(input("Enter the task id you want to delete\n"))
-                delete_tasks(task_id)
-            except ValueError:
-                print("❌ Invalid ID. Please enter a number.")  
-                
+    elif command == "delete":
+        task_id = get_task_id("Enter the task id you want to delete\n")
+        if task_id:
+            delete_tasks(task_id)
+   
     elif command=="edit":
-        if not tasks:
-            print("No task to delete")
-        else:
-            try:
-                 task_id = int(input("Enter the task id you want to edit\n"))
-                 edit_tasks(task_id)
-            except ValueError:
-                print("❌ Invalid ID. Please enter a number.")                 
+        task_id = get_task_id("Enter the task id you want to delete\n")
+        if task_id:
+            edit_tasks(task_id)                 
                       
     elif command == "quit":
         print("Bye 👋")
