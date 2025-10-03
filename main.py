@@ -1,4 +1,8 @@
+import json
+
+FILENAME = "tasks.json"
 tasks = []
+
 
 def add_task(description):
     task = {
@@ -7,6 +11,30 @@ def add_task(description):
         "status":"pending"
     }
     tasks.append(task)
+    save_tasks()
+
+def save_tasks():
+    with open(FILENAME,"w") as f:
+        json.dump(tasks,f,indent=2)
+        
+def load_tasks():
+    global tasks
+    try:
+        with open(FILENAME, "r") as f:
+            tasks=json.load(f)
+            
+    except FileNotFoundError:
+        tasks=[]
+        
+
+
+
+
+
+
+
+
+load_tasks()
 print("========================================================================")
 print("Welcome to To do app")
 print("========================================================================\n\n")
