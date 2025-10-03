@@ -1,5 +1,4 @@
 {
-  "global_id": 7,
   "tasks": [
     {
       "id": 1,
@@ -20,6 +19,12 @@
       "id": 5,
       "description": "Ride car",
       "status": "done"
+    },
+    {
+      "id": 7,
+      "description": "Toiler",
+      "status": "pending"
     }
-  ]
+  ],
+  "global_id": 8
 }
