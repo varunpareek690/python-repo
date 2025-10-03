@@ -2,6 +2,16 @@
   {
     "id": 1,
     "description": "Buy milk",
-    "status": "pending"
+    "status": "done"
+  },
+  {
+    "id": 2,
+    "description": "Drink Tea",
+    "status": "done"
+  },
+  {
+    "id": 3,
+    "description": "Turn on the heater",
+    "status": "done"
   }
 ]
