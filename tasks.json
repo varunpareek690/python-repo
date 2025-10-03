@@ -1,17 +1,25 @@
-[
-  {
-    "id": 1,
-    "description": "Buy milk",
-    "status": "done"
-  },
-  {
-    "id": 2,
-    "description": "Drink Tea",
-    "status": "done"
-  },
-  {
-    "id": 3,
-    "description": "Turn on the heater",
-    "status": "done"
-  }
-]
+{
+  "global_id": 6,
+  "tasks": [
+    {
+      "id": 1,
+      "description": "Buy milk",
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "description": "Write code",
+      "status": "done"
+    },
+    {
+      "id": 4,
+      "description": "Read online",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "description": "Ride nike",
+      "status": "pending"
+    }
+  ]
+}
