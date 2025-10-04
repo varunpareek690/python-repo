@@ -14,7 +14,7 @@ class Task:
 
 class TaskManager:
     def __init__(self, db_path = "tasks.db"):
-        self.conn = sqlite3.connect(db_path)
+        self.conn = sqlite3.connect(db_path,check_same_thread=False)
         self._create_table()
         # self.filename = filename
         # self.tasks: list[Task] = []
