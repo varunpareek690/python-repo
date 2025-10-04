@@ -17,18 +17,19 @@ def run():
             print(f"✅ Added: {task.description}")
 
         elif command == "list":
-            if not manager.tasks:
+            tasks = manager.list()
+            if not tasks:
                 print("No tasks yet")
             else:
                 print("\n📋 Tasks:")
-                for task in manager.tasks:
+                for task in tasks:
                     status_symbol = "✅" if task.status == "done" else "⌛"
                     print(f"{task.id:>3} | {task.description:<30} [{status_symbol}]")
 
         elif command == "complete":
             try:
                 task_id = int(input("Enter the task id you want to complete\n"))
-                task, msg = manager.complete(task_id)
+                task,msg = manager.complete(task_id)
                 print(msg)
             except ValueError:
                 print("❌ Invalid ID. Please enter a number.")
