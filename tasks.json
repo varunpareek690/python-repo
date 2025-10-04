@@ -4,7 +4,12 @@
       "id": 1,
       "description": "New description",
       "status": "pending"
+    },
+    {
+      "id": 4,
+      "description": "type fast",
+      "status": "pending"
     }
   ],
-  "global_id": 2
+  "global_id": 5
 }
